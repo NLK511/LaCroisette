@@ -5,6 +5,9 @@ project:
     - AGENTS.md
     - PLANS.md
     - TASKS.yaml
+  commit_policy:
+    one_commit_per_completed_task: true
+    push_each_completed_task_commit_when_remote_available: true
 
 tasks:
   - id: T001

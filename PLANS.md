@@ -12,6 +12,8 @@ Avoid monolithic agent logic.
 - Work from TASKS.yaml in dependency order.  
 - Do not skip unfinished dependencies.  
 - Keep each commit/task scoped and testable.
+- After finishing a task, create a dedicated commit before starting the next task.
+- If a remote is configured, push each completed-task commit promptly.
 
 ## Phases
 1. Foundation
