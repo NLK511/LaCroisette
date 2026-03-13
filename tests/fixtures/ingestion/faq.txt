@@ -1,0 +1,2 @@
+What is LaCroisette?
+LaCroisette is a modular AI social media manager designed for composability.
