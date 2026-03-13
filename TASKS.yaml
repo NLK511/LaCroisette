@@ -1,0 +1,348 @@
+project:
+  name: modular-social-media-manager
+  execution_mode: bottom_up_incremental
+  source_of_truth:
+    - AGENTS.md
+    - PLANS.md
+    - TASKS.yaml
+
+tasks:
+  - id: T001
+    status: todo
+    priority: P0
+    depends_on: []
+    title: initialize_project_structure
+    objective: >
+      Create the base modular backend structure, config, logging, errors,
+      schemas, entrypoint, and bootstrap tests.
+    deliverables:
+      - repo structure
+      - config module
+      - logger module
+      - base errors
+      - healthcheck entrypoint
+      - README
+    acceptance_criteria:
+      - project runs locally
+      - tests pass
+      - new skills can be added without changing unrelated modules
+
+  - id: T002
+    status: todo
+    priority: P0
+    depends_on: [T001]
+    title: implement_skill_contract_and_registry
+    objective: >
+      Define the standard skill interface, execution metadata, result envelope,
+      registry, and example dummy skills.
+    acceptance_criteria:
+      - skills can be registered and invoked
+      - invalid input is rejected cleanly
+      - result envelope includes metadata
+
+  - id: T003
+    status: todo
+    priority: P0
+    depends_on: [T002]
+    title: implement_brand_profile_schema_and_parsers
+    objective: >
+      Create BrandProfile schema and brand primitives for parsing, validation,
+      voice rules, forbidden phrases, and preferred CTA patterns.
+    acceptance_criteria:
+      - markdown or JSON brand input normalizes successfully
+      - validation errors are explicit
+      - downstream skills can consume output
+
+  - id: T004
+    status: todo
+    priority: P0
+    depends_on: [T002]
+    title: implement_text_normalization_primitives
+    objective: >
+      Create deterministic text primitives for normalization, language detection,
+      formatting cleanup, sentence splitting, metrics, and basic entity extraction.
+    acceptance_criteria:
+      - each skill runs independently
+      - outputs are stable
+      - unit tests cover edge cases
+
+  - id: T005
+    status: todo
+    priority: P0
+    depends_on: [T002, T004]
+    title: implement_document_ingestion_primitives
+    objective: >
+      Ingest markdown, txt, and JSON documents into normalized document and chunk records.
+    acceptance_criteria:
+      - document ingestion produces chunk records
+      - stages are modular
+      - fixtures exist for brand guide, FAQ, brief, product sheet
+
+  - id: T006
+    status: todo
+    priority: P0
+    depends_on: [T005]
+    title: implement_retrieval_primitives
+    objective: >
+      Add embedding payload creation, vector storage abstraction, chunk retrieval,
+      ranking, and context bundle assembly.
+    acceptance_criteria:
+      - query retrieves relevant context bundle
+      - filters work
+      - empty and low-confidence cases are tested
+
+  - id: T007
+    status: todo
+    priority: P1
+    depends_on: [T003, T006]
+    title: implement_ideation_primitives
+    objective: >
+      Create structured idea generation from briefs and brand context using
+      content pillars, post angles, funnel stage classification, relevance scoring,
+      and deduplication.
+    acceptance_criteria:
+      - produces multiple structured ideas
+      - weak or duplicate ideas can be filtered
+      - each idea includes rationale
+
+  - id: T008
+    status: todo
+    priority: P1
+    depends_on: [T003, T004, T006, T007]
+    title: implement_copy_generation_primitives
+    objective: >
+      Create small copy generation skills for hooks, captions, CTAs, hashtags,
+      titles, and short-form scripts.
+    acceptance_criteria:
+      - copy units are independent and reusable
+      - brand voice rules are used
+      - outputs are schema-validated
+
+  - id: T009
+    status: todo
+    priority: P1
+    depends_on: [T008, T003, T004]
+    title: implement_copy_validation_primitives
+    objective: >
+      Validate brand voice, forbidden phrases, length, readability, claim risk,
+      CTA presence, and produce a structured feedback report.
+    acceptance_criteria:
+      - validation is machine-readable
+      - failures are actionable
+      - tests cover multiple failure modes
+
+  - id: T010
+    status: todo
+    priority: P1
+    depends_on: [T009]
+    title: implement_copy_refinement_primitives
+    objective: >
+      Build targeted rewrite skills for brand alignment, shortening, simplification,
+      clarity, CTA strengthening, and risky-claim removal.
+    acceptance_criteria:
+      - each rewrite fixes a specific class of issue
+      - rewrites can be chained
+      - tests verify measurable improvements
+
+  - id: T011
+    status: todo
+    priority: P1
+    depends_on: [T008, T009, T010]
+    title: implement_platform_profiles_and_adapters
+    objective: >
+      Define PlatformProfile and implement per-platform content adaptation skills.
+    acceptance_criteria:
+      - one generic draft can be adapted to multiple platforms
+      - rules are centralized in platform profiles
+      - outputs include rationale metadata
+
+  - id: T012
+    status: todo
+    priority: P1
+    depends_on: [T011]
+    title: implement_content_package_assembly
+    objective: >
+      Assemble standardized content packages with copy, metadata,
+      provenance, and review state.
+    acceptance_criteria:
+      - package schema is stable
+      - packages can enter review workflows
+      - multiple generation paths can populate the same package
+
+  - id: T013
+    status: todo
+    priority: P1
+    depends_on: [T012]
+    title: implement_review_and_approval_primitives
+    objective: >
+      Add explicit review tasks, reviewer summaries, decisions, feedback application,
+      and approval/rejection state transitions.
+    acceptance_criteria:
+      - content packages move through review lifecycle
+      - approvals are auditable
+      - unapproved packages are not publishable
+
+  - id: T014
+    status: todo
+    priority: P1
+    depends_on: [T013]
+    title: implement_scheduling_payload_generation
+    objective: >
+      Create scheduling primitives, timezone-safe validation, publish payloads,
+      scheduler job records, and ready-for-publish transitions.
+    acceptance_criteria:
+      - approved packages become publish jobs
+      - scheduling state transitions are explicit
+      - tests cover timezone handling
+
+  - id: T015
+    status: todo
+    priority: P2
+    depends_on: [T014]
+    title: implement_publisher_adapters
+    objective: >
+      Add publisher interfaces, mock publisher, and a thin real adapter scaffold.
+    acceptance_criteria:
+      - mock publish flow works end to end
+      - failures are normalized
+      - external effects are isolated
+
+  - id: T016
+    status: todo
+    priority: P1
+    depends_on: [T003, T006, T004]
+    title: implement_community_reply_primitives
+    objective: >
+      Create inbound classification, intent detection, context retrieval,
+      reply drafting, tone checking, escalation checking, and reply packaging.
+    acceptance_criteria:
+      - inbound messages can be classified and drafted
+      - risky cases escalate
+      - replies use brand context
+
+  - id: T017
+    status: todo
+    priority: P1
+    depends_on: [T016, T004]
+    title: implement_moderation_and_escalation_primitives
+    objective: >
+      Add basic toxicity, spam, sensitive-topic, legal/policy risk detection,
+      moderation action classification, and escalation ticket creation.
+    acceptance_criteria:
+      - moderation decisions include reason codes
+      - thresholds are configurable
+      - escalation artifacts are generated
+
+  - id: T018
+    status: todo
+    priority: P2
+    depends_on: [T002, T004]
+    title: implement_social_listening_ingestion_primitives
+    objective: >
+      Normalize mention records, basic sentiment, trend detection, mention clustering,
+      competitor references, and listening summaries.
+    acceptance_criteria:
+      - mention records normalize successfully
+      - summaries are usable downstream
+      - tests cover mock provider inputs
+
+  - id: T019
+    status: todo
+    priority: P2
+    depends_on: [T002]
+    title: implement_analytics_ingestion_primitives
+    objective: >
+      Normalize post metrics, compute engagement rate, compare variants,
+      detect underperformance, identify winning patterns, and summarize analytics.
+    acceptance_criteria:
+      - cross-platform normalized metrics schema works
+      - sparse metrics are handled gracefully
+      - summaries support planning/reporting
+
+  - id: T020
+    status: todo
+    priority: P2
+    depends_on: [T018, T019, T012, T017]
+    title: implement_reporting_primitives
+    objective: >
+      Produce structured weekly and monthly reporting from content output,
+      performance, listening, and risk summaries.
+    acceptance_criteria:
+      - reports are JSON-first
+      - markdown rendering is possible
+      - evidence/provenance is included
+
+  - id: T021
+    status: todo
+    priority: P1
+    depends_on: [T002, T012, T013, T016, T020]
+    title: implement_workflow_engine
+    objective: >
+      Implement explicit workflow composition with step execution, retries,
+      failure handling, checkpoints, and inspectable outputs.
+    acceptance_criteria:
+      - workflows are readable and auditable
+      - step failures are diagnosable
+      - example workflows exist
+
+  - id: T022
+    status: todo
+    priority: P1
+    depends_on: [T021]
+    title: implement_end_to_end_content_workflow
+    objective: >
+      Build the brief-to-content-package workflow using existing primitives only.
+    acceptance_criteria:
+      - end-to-end run works
+      - intermediate artifacts are stored
+      - validation and rewrites improve package quality
+
+  - id: T023
+    status: todo
+    priority: P1
+    depends_on: [T021]
+    title: implement_end_to_end_community_workflow
+    objective: >
+      Build inbound-message-to-reply-package-or-escalation workflow.
+    acceptance_criteria:
+      - common inbound cases are processed
+      - risky cases elevate
+      - outputs are human-reviewable
+
+  - id: T024
+    status: todo
+    priority: P2
+    depends_on: [T021]
+    title: implement_end_to_end_reporting_workflow
+    objective: >
+      Build a weekly reporting workflow from normalized metrics,
+      listening summaries, content summaries, and open risks.
+    acceptance_criteria:
+      - report is coherent
+      - recommendations are linked to evidence
+      - export formats include JSON and markdown
+
+  - id: T025
+    status: todo
+    priority: P1
+    depends_on: [T022, T023, T024]
+    title: implement_evaluation_harness
+    objective: >
+      Add datasets, scorecards, regression checks, and machine-readable evaluation outputs.
+    acceptance_criteria:
+      - core skills can be benchmarked repeatedly
+      - regressions are detectable
+      - evaluation output is structured
+
+  - id: T026
+    status: todo
+    priority: P1
+    depends_on: [T025, T015]
+    title: production_hardening_pass
+    objective: >
+      Add idempotency, retries, rate limiting, audit logs, secrets handling,
+      provider timeouts, dead-letter handling, and observability.
+    acceptance_criteria:
+      - workflow failures are recoverable
+      - external dependencies are isolated and monitored
+      - operational safety is improved
